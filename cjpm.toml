@@ -1,0 +1,21 @@
+[package]
+name = "LuaCangjia_api"
+version = "0.0.0"
+description = "Lua C API bindings for Cangjie"
+license = "GPLv3"
+
+[dependencies]
+
+[ffi.c]
+# C 库头文件路径
+include = ["lib/lua"]
+# 编译好的库文件路径
+library = ["liboutput"]
+# 链接的库名（去掉 lib 前缀和 .so/.a 后缀）
+link = ["my_clib"]
+
+[scripts]
+# 构建钩子，指向你的 build.cj
+pre-build = "cjpm run build.cj pre-build"
+post-build = "cjpm run build.cj post-build"
+pre-clean = "cjpm run build.cj pre-clean"

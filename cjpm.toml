@@ -8,7 +8,7 @@ output-type ="executable"
 [dependencies]
 
 [ffi.c]
-luacjapi.path = "./lib/build/luacjapi"
+luacjapi.path = "./lib/build"
 
 [scripts]
 pre-build = "cjpm run build.cj pre-build"

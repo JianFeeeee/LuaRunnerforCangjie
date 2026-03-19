@@ -16,10 +16,6 @@ include_directories(${NATIVERENDER_ROOT_PATH}
 # 添加lua子目录
 add_subdirectory(lua)
 
-# 创建共享库，使用标准的entry命名
-add_library(runner SHARED
-    script_run.c 
-    json/cJSON.c)
 add_library(luarunner STATIC
     lua_runner.cpp)
 
@@ -32,16 +28,3 @@ target_link_libraries(luarunner
 target_link_libraries(luacjapi
     luarunner    
 )
-
-# 链接库
-#target_link_libraries(runner
-#        lua  # 链接到lua库
-#        m)
-#add_executable(test test.c)
-#target_link_libraries(test runner)
-
-#add_executable(testcpp test.cpp)
-#target_link_libraries(testcpp luarunner)
-
-add_executable(test1 test1.c)
-target_link_libraries(test1 luacjapi)

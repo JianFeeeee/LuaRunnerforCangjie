@@ -33,3 +33,8 @@
 .vscode
 .cache
 build
+cjpm.lock
+.script-hash
+build-script-cache
+liboutput
+target

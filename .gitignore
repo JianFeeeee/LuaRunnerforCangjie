@@ -38,3 +38,4 @@ cjpm.lock
 build-script-cache
 liboutput
 target
+lib/build

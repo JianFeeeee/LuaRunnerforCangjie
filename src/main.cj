@@ -1,16 +1,10 @@
 package LuaCangjie_api
 
-import std.console.*
-
-// ==================== @C 修饰的回调函数 ====================
-
-
 // ==================== main ====================
 
 main(): Int64 {
     try {
-        // 创建 LuaRunner 实例，使用 @C 函数作为回调
-        let runner = LuaRunner()
+        let runner = LuaRunner(pathio:"test")
         
         println("LuaRunner initialized successfully")
         

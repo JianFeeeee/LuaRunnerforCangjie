@@ -3,6 +3,9 @@ project(LuaCjApiTest)
 
 set(CMAKE_CXX_STANDARD 17)
 
+set(SCRIPT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/scripts" CACHE PATH "Path to Lua test scripts")
+add_compile_definitions(SCRIPT_DIR="${SCRIPT_DIR}")
+
 # ==================== 核心修改 ====================
 # 1. 使用 add_subdirectory 直接包含 lib 源码目录
 # 这会自动继承 lib 中定义的 luacjapi 目标及其依赖路径

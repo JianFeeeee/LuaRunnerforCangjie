@@ -1,4 +1,4 @@
-package luacangjie_api
+package luarunner
 
 import std.unittest.*
 import std.fs.*

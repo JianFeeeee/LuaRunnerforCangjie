@@ -1,6 +1,6 @@
 # Lua Runner for Cangjie
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Lua](https://img.shields.io/badge/Lua-5.4-blue)](https://www.lua.org/)
 [![Cangjie](https://img.shields.io/badge/Cangjie-SDK-orange)](https://cangjie-lang.cn/)
 

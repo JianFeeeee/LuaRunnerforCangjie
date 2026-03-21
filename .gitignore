@@ -39,3 +39,5 @@ build-script-cache
 liboutput
 target
 lib/build
+
+cangjie-repo.toml

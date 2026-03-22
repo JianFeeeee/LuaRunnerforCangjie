@@ -15,7 +15,7 @@
 #define NAPI_UNLOADLIB_FAIL 5012 // 释放的库未被加载
 #define NAPI_LUAFUN_NOFOUND 5013 //调用不符合规定，没有遵守单入参单出参约定
 #define NAPI_LUA_STACK_ERROR 5014 //函数调用时，栈大小小于约定最小大小
-#define NAPI_LUA_INITFILE 5015 //lua状态机初始化错误
+#define NAPI_LUA_INITFAIL 5015 //lua状态机初始化错误
 #define NAPI_LUALIB_LOAD_OVER_STACK 5016 //加载太多lib
 #define NAPI_LUA_CLASS_LOST 5017 //luarunner对象丢失
 #define NAPI_LUA_MISS_REDIRECT 5018 //漏传用于重定向的文件路径

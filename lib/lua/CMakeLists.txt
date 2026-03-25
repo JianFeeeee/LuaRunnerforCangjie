@@ -1,23 +1,27 @@
 cmake_minimum_required(VERSION 3.12)
 project(lua VERSION 5.4.6 LANGUAGES C)
 
-set(CMAKE_SYSTEM_NAME Linux)
 # 基础配置
-set(CMAKE_C_STANDARD 99)  # 使用 C99 标准
+set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wextra")
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-# 平台检测
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+
+# 检测目标系统 - 通过编译器名称检测
+set(IS_WINDOWS FALSE)
+if(CMAKE_C_COMPILER MATCHES "mingw" OR CMAKE_SYSTEM_NAME STREQUAL "Windows")
+    set(IS_WINDOWS TRUE)
+endif()
+
+# 根据目标系统配置
+if(IS_WINDOWS)
+    message(STATUS "Configuring for Windows/MinGW")
+    add_compile_definitions(LUA_USE_WINDOWS LUA_COMPAT_5_3)
+    list(APPEND EXTRA_LIBS "")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(STATUS "Configuring for Linux/HarmonyOS")
     add_compile_definitions(LUA_USE_LINUX LUA_COMPAT_5_3)
-
-    # 鸿蒙系统可能不支持 readline，因此不包含相关配置
-    # 如果鸿蒙系统有其他支持的库，可以在这里添加
-
-    # 添加动态链接支持
     list(APPEND EXTRA_LIBS dl)
-
-else()  # 通用 Unix 配置
+else()
     message(STATUS "Configuring for generic Unix")
     add_compile_definitions(LUA_USE_POSIX LUA_COMPAT_5_3)
     list(APPEND EXTRA_LIBS dl)

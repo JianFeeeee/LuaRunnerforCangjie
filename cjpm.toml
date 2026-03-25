@@ -1,10 +1,13 @@
 [package]
 name = "luarunner"
-version = "0.0.1"
+version = "0.1.1"
 description = "Lite and High performance LuaRunner"
 cjc-version = "1.1.0"     
 license = "LGPL-3.0-or-later"
 output-type ="dynamic"
+repository = "https://gitcode.com/JianFeeeee/LuaCangjia_api.git"
+homepage = "https://atomgit.com/JianFeeeee/LuaCangjia_api"
+include = ["src","lib","build.cj"]
 
 [dependencies]
 

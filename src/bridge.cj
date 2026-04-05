@@ -1,4 +1,4 @@
-package luarunner
+package luaRunner
 
 // ==================== FFI底层 ====================
 
@@ -12,6 +12,8 @@ foreign func load_lib(selfd: CPointer<Unit>, path: CString, name: CString): Int3
 foreign func unload_lib(selfd: CPointer<Unit>, name: CString): Int32
 @C
 foreign func run(selfd: CPointer<Unit>, path: CString, arg: CString): Int32
+@C
+foreign func dostring(selfd: CPointer<Unit>,target: CString): Int32
 @C
 foreign func cleanup(selfd: CPointer<Unit>): Int32
 @C
@@ -205,6 +207,21 @@ public class LuaRunner {
             if (!argPtr.isNull()) { LibC.free(argPtr) }
         }
         
+        this.cachedResult = toString(unsafe { getresult(this.handle) })
+        
+        if (code != 0) { 
+            throw LuaError(unsafe { get_errno() }, this.cachedResult) 
+        }
+        return this.cachedResult
+    }
+
+    public func doString(target: String): String
+    {
+        let targetptr = toCStr(target);
+        let code = unsafe { dostring(this.handle, targetptr) }
+        unsafe{
+            if(!targetptr.isNull()){LibC.free(targetptr)}
+        }
         this.cachedResult = toString(unsafe { getresult(this.handle) })
         
         if (code != 0) { 

@@ -25,7 +25,8 @@ class Lua_runner//lua运行器对象
         int unload_lib(const char *name);//解除加载
         int run(const char *path = NULL,const char *arg = NULL);
         int clean();//清除状态机缓存
-        int callfunction();
+        //int callfunction();
+        int dostring(const char *target);
         std::string reslt;
         lua_State *get_lua_State();
     private:

@@ -85,6 +85,28 @@ int run(void *selfd,const char *path,const char *arg)
     snprintf(self->result,MAX_RESULT,"%s",runner->reslt.c_str());
     return 0;
 }
+
+/// @brief 执行单句lua语句
+/// @param selfd init_lua_runner返回的void指针
+/// @param target 执行语句（字符串类型）
+/// @return 成功返回0,失败返回-1,并将lua出错原因拷贝至result中
+int dostring(void *selfd,const char *target){
+    lua_runner* self = (lua_runner*)selfd;
+    //重定向输入到回调函数
+    Lua_runner *runner = (Lua_runner*)self->lua_obj;//还原对象
+    if(runner == NULL)
+    {
+        errno = NAPI_LUA_STATE_ERROR;
+        return -1;
+    }
+    if(runner->dostring(target)==-1){
+        snprintf(self->result,MAX_RESULT,"%s",runner->reslt.c_str());
+        return -1;
+    }
+    snprintf(self->result,MAX_RESULT,"%s",runner->reslt.c_str());
+    return 0;
+}
+
 /// @brief 清理lua状态机缓存，虚拟栈，加载的包等
 /// @param self 使用init_lua_runner初始化的lua_runner结构体指针
 /// @return 0代表正常结束，-1表示异常退出
